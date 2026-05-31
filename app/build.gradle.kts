@@ -40,7 +40,7 @@ android {
 }
 
 dependencies {
-
+    implementation(libs.compose.material.icons)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
