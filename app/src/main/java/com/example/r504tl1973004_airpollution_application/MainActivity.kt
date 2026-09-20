@@ -30,12 +30,12 @@ class MainActivity : ComponentActivity() {
                 NavHost(navController = navController, startDestination = "locationsScreen") {
                     composable(route="locationsScreen") {
                         LocationsScreenRoot(onNavigate = {locationId ->
-                            navController.navigate("locationDetailsScreen/${locationId}")
+                            navController.navigate("measurementsScreen/${locationId}")
                         })
                     }
-                    composable(route= "locationDetailsScreen/{locationId}") {
+                    composable(route= "measurementsScreen/{locationId}") {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text("Details Screen")
+                            Text("Measurements Screen")
                         }
                     }
                 }
