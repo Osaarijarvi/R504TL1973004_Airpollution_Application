@@ -9,6 +9,9 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.r504tl1973004_airpollution_application.AirpollutionApp
 import com.example.r504tl1973004_airpollution_application.domain.AirpollutionAPI
+import com.example.r504tl1973004_airpollution_application.domain.MeasurementDataPoint
+import com.patrykandpatrick.vico.compose.cartesian.data.CartesianChartModelProducer
+import com.patrykandpatrick.vico.compose.cartesian.data.columnSeries
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -34,9 +37,28 @@ class MeasurementsViewModel(
     private val _state = MutableStateFlow(MeasurementsState())
     val state = _state.asStateFlow()
 
+    val modelProducer = CartesianChartModelProducer()
+
     init {
         getPollutionMeasurements()
     }
+
+
+    fun updateChart(dataPoints: List<MeasurementDataPoint>) {
+        viewModelScope.launch {
+            modelProducer.runTransaction {
+                columnSeries {
+                    val months = FloatArray(12)
+                    dataPoints.forEachIndexed { index, dp ->
+                        months[index] = dp.value
+                    }
+
+                    series(months.toList())
+                }
+            }
+        }
+    }
+
 
     fun getPollutionMeasurements() {
         viewModelScope.launch {

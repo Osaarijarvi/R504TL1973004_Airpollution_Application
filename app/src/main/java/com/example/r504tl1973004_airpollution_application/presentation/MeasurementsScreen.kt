@@ -17,6 +17,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 fun MeasurementsScreenRoot(modifier: Modifier = Modifier) {
     val vm = viewModel<MeasurementsViewModel>(factory = MeasurementsViewModel.createFactory())
     val state by vm.state.collectAsStateWithLifecycle()
+    val locationId by vm.locationId.collectAsStateWithLifecycle()
 
    MeasurementsScreen(state = state)
 }
