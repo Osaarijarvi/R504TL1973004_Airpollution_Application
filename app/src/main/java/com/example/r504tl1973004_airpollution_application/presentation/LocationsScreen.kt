@@ -38,14 +38,16 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.r504tl1973004_airpollution_application.domain.Location
+import kotlin.Int
+import kotlin.Unit
 
 
 @Composable
-fun LocationsScreenRoot(modifier: Modifier = Modifier) {
+fun LocationsScreenRoot(modifier: Modifier = Modifier, onNavigate: (Int) -> Unit) {
     val vm: LocationsViewModel = viewModel<LocationsViewModel>(factory = LocationsViewModel.createFactory())
     val locationssState by vm.locationsState.collectAsStateWithLifecycle()
 
-    LocationsScreen(state = locationssState)
+    LocationsScreen(state = locationssState, onNavigate = onNavigate )
 }
 
 
@@ -53,8 +55,8 @@ fun LocationsScreenRoot(modifier: Modifier = Modifier) {
 @Composable
 fun LocationsScreen(
     modifier: Modifier = Modifier,
-    state: LocationsState
-    //onAccountClick: (Int) -> Unit
+    state: LocationsState,
+    onNavigate: (Int) -> Unit
 ) {
 
     Scaffold(topBar = {
@@ -77,7 +79,7 @@ fun LocationsScreen(
 
                 state.err != null -> Text(state.err)
 
-                else -> LocationsList(locations = state.items)
+                else -> LocationsList(locations = state.items, onNavigate = onNavigate)
 
             }
 
@@ -89,14 +91,14 @@ fun LocationsScreen(
 @Composable
 fun LocationsList(
     modifier: Modifier = Modifier,
-    locations: List<Location>
-) {
+    locations: List<Location>,
+    onNavigate: (Int) -> Unit) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 16.dp)
     ) {
         items(items = locations) {measurementLocation ->
-            LocationsListItem(item = measurementLocation)
+            LocationsListItem(location = measurementLocation, onNavigate = onNavigate)
         }
     }
 }
@@ -105,14 +107,15 @@ fun LocationsList(
 @Composable
 fun LocationsListItem(
     modifier: Modifier = Modifier,
-    item: Location
+    location: Location,
+    onNavigate: (Int) -> Unit
 ) {
     Card(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .clickable {
-                // onAccountClick(location.id)
+                onNavigate(location.id)
             },
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
@@ -145,7 +148,7 @@ fun LocationsListItem(
                     color = MaterialTheme.colorScheme.secondary
                 )
                 Text(
-                    text = item.locationName,
+                    text = location.locationName,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
