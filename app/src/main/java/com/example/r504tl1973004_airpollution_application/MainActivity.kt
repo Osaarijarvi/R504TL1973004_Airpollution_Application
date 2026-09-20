@@ -11,6 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.r504tl1973004_airpollution_application.presentation.LocationsScreenRoot
 import com.example.r504tl1973004_airpollution_application.ui.theme.R504TL1973004_Airpollution_ApplicationTheme
 
@@ -20,7 +23,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             R504TL1973004_Airpollution_ApplicationTheme {
-                LocationsScreenRoot()
+                val navController = rememberNavController()
+                NavHost(navController = navController, startDestination = "") {
+                    composable(route="LocationsScreen") {
+                        LocationsScreenRoot()
+                    }
+                }
             }
         }
     }
