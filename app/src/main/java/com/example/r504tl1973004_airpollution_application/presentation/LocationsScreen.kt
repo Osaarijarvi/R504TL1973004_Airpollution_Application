@@ -45,9 +45,9 @@ import kotlin.Unit
 @Composable
 fun LocationsScreenRoot(modifier: Modifier = Modifier, onNavigate: (Int) -> Unit) {
     val vm: LocationsViewModel = viewModel<LocationsViewModel>(factory = LocationsViewModel.createFactory())
-    val locationssState by vm.locationsState.collectAsStateWithLifecycle()
+    val locationsState by vm.locationsState.collectAsStateWithLifecycle()
 
-    LocationsScreen(state = locationssState, onNavigate = onNavigate )
+    LocationsScreen(state = locationsState, onNavigate = onNavigate )
 }
 
 

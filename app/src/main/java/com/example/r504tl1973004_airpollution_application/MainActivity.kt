@@ -18,6 +18,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.r504tl1973004_airpollution_application.presentation.LocationsScreenRoot
+import com.example.r504tl1973004_airpollution_application.presentation.MeasurementsScreenRoot
 import com.example.r504tl1973004_airpollution_application.ui.theme.R504TL1973004_Airpollution_ApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -34,15 +35,13 @@ class MainActivity : ComponentActivity() {
                         })
                     }
                     composable(route= "measurementsScreen/{locationId}") {
-                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text("Measurements Screen")
+                        MeasurementsScreenRoot( )
                         }
                     }
                 }
             }
         }
     }
-}
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
