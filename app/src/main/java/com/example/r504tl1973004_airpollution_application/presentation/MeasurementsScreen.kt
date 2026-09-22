@@ -44,6 +44,8 @@ fun MeasurementsScreenRoot(modifier: Modifier = Modifier) {
 
    MeasurementsScreen(state = state, modelProducer = modelProducer, toggleDatePicker = {
        vm.toggleDatePicker()
+   }, onSelectedDay = {
+       vm.setDatePickerDate(it)
    })
 }
 
@@ -51,10 +53,11 @@ fun MeasurementsScreenRoot(modifier: Modifier = Modifier) {
 fun MeasurementsScreen(modifier: Modifier = Modifier,
                        state: MeasurementsState,
                        modelProducer: CartesianChartModelProducer,
-                       toggleDatePicker: () -> Unit
+                       toggleDatePicker: () -> Unit,
+                       onSelectedDay: (Long?) -> Unit
 ) {
     val dateLabel = remember(state.datePickerDate) {
-        val date = java.time.Instant.ofEpochMilli(state.datePickerDate)
+        val date = java.time.Instant.ofEpochMilli(state.datePickerDate ?: System.currentTimeMillis())
             .atZone(java.time.ZoneOffset.UTC)
             .toLocalDate()
 
@@ -91,7 +94,7 @@ fun MeasurementsScreen(modifier: Modifier = Modifier,
         }
 
         if(state.showDatePicker) {
-            CalendarView(state.datePickerDate, onSetSelectedDay = {})
+            CalendarView(initialDate = state.datePickerDate, onSetSelectedDay = onSelectedDay)
         }
 
     }
@@ -124,7 +127,7 @@ fun MeasurementsGraph(modifier: Modifier = Modifier,
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CalendarView(initialDate: Long, onSetSelectedDay: (Long?) -> Unit) {
+fun CalendarView(initialDate: Long?, onSetSelectedDay: (Long?) -> Unit) {
     val datePickerState = rememberDatePickerState(
         initialDisplayedMonthMillis = initialDate
     )

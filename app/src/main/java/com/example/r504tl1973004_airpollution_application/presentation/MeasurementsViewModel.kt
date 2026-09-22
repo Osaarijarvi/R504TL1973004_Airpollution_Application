@@ -48,6 +48,11 @@ class MeasurementsViewModel(
         _state.update { currentState -> currentState.copy(showDatePicker = newValue) }
     }
 
+    fun setDatePickerDate(newDate: Long?) {
+        _state.update { currentState -> currentState.copy(datePickerDate = newDate) }
+
+    }
+
     fun updateChart(dataPoints: List<MeasurementDataPoint>) {
         viewModelScope.launch {
             modelProducer.runTransaction {
