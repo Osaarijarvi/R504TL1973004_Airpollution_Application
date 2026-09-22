@@ -43,6 +43,7 @@ android {
 dependencies {
 
     implementation(libs.androidx.compose.material.icons.extended)
+    implementation(libs.androidx.material3)
     implementation(libs.vico.charts.m3)
     implementation(libs.vico.compose)
     implementation(libs.compose.material.icons)

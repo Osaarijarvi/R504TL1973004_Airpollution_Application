@@ -1,15 +1,26 @@
 package com.example.r504tl1973004_airpollution_application.presentation
 
+import android.util.Log
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -31,18 +42,37 @@ fun MeasurementsScreenRoot(modifier: Modifier = Modifier) {
     val state by vm.state.collectAsStateWithLifecycle()
     //val locationId by vm.locationId.collectAsStateWithLifecycle()
 
-   MeasurementsScreen(state = state, modelProducer = modelProducer)
+   MeasurementsScreen(state = state, modelProducer = modelProducer, toggleDatePicker = {
+       vm.toggleDatePicker()
+   })
 }
 
 @Composable
 fun MeasurementsScreen(modifier: Modifier = Modifier,
                        state: MeasurementsState,
-                       modelProducer: CartesianChartModelProducer
+                       modelProducer: CartesianChartModelProducer,
+                       toggleDatePicker: () -> Unit
 ) {
+    val dateLabel = remember(state.datePickerDate) {
+        val date = java.time.Instant.ofEpochMilli(state.datePickerDate)
+            .atZone(java.time.ZoneOffset.UTC)
+            .toLocalDate()
+
+        val locale = java.util.Locale.getDefault()
+        val monthName = date.month.getDisplayName(java.time.format.TextStyle.FULL, locale)
+
+        "${date.dayOfMonth} $monthName ${date.year}"
+        }
+
+// TODO Content description.
     Scaffold(bottomBar = {
         BottomAppBar() {
-            TextButton(onClick = {}) {
-
+            TextButton(onClick = {
+                toggleDatePicker()
+            }) {
+                Icon(Icons.Default.DateRange, contentDescription = "")
+                Spacer(Modifier.width(8.dp))
+                Text(text = dateLabel)
             }
         }
     }) {paddingValues ->
@@ -59,6 +89,11 @@ fun MeasurementsScreen(modifier: Modifier = Modifier,
 
             }
         }
+
+        if(state.showDatePicker) {
+            CalendarView(state.datePickerDate, onSetSelectedDay = {})
+        }
+
     }
 }
 
@@ -84,5 +119,19 @@ fun MeasurementsGraph(modifier: Modifier = Modifier,
             .fillMaxSize()
             .padding(16.dp)
     )
+}
 
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CalendarView(initialDate: Long, onSetSelectedDay: (Long?) -> Unit) {
+    val datePickerState = rememberDatePickerState(
+        initialDisplayedMonthMillis = initialDate
+    )
+    LaunchedEffect(datePickerState.selectedDateMillis) {
+        Log.d("Outitestailee", datePickerState.selectedDateMillis.toString())
+        onSetSelectedDay(datePickerState.selectedDateMillis)
+    }
+
+    DatePicker(state = datePickerState, showModeToggle = false)
 }

@@ -43,6 +43,10 @@ class MeasurementsViewModel(
         getPollutionMeasurements()
     }
 
+    fun toggleDatePicker() {
+        val newValue = !state.value.showDatePicker
+        _state.update { currentState -> currentState.copy(showDatePicker = newValue) }
+    }
 
     fun updateChart(dataPoints: List<MeasurementDataPoint>) {
         viewModelScope.launch {
