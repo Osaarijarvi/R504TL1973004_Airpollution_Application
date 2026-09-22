@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
 
 class MeasurementsViewModel(
     private val api: AirpollutionAPI,
-    private val savedStateHandle: SavedStateHandle) : ViewModel() {
+    savedStateHandle: SavedStateHandle) : ViewModel() {
 
     companion object {
         fun createFactory() : ViewModelProvider.Factory = viewModelFactory {
@@ -65,8 +65,14 @@ class MeasurementsViewModel(
             try {
                 _state.update { currentState -> currentState.copy(loading = true, err = null) }
                 delay(1500)
+
                 val dataPoints = api.getMeasurements(locationId.value.toInt())
                 _state.update { currentState -> currentState.copy(dataPoints = dataPoints) }
+
+                updateChart(dataPoints)
+                _state.update { currentState ->
+                    currentState.copy(dataPoints = dataPoints) }
+
 
             } catch(e: Exception) {
                 _state.update { currentState -> currentState.copy(err = e.message) }
