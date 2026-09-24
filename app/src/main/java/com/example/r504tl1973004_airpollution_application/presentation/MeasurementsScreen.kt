@@ -132,8 +132,9 @@ fun CalendarView(initialDate: Long?, onSetSelectedDay: (Long?) -> Unit) {
         initialDisplayedMonthMillis = initialDate
     )
     LaunchedEffect(datePickerState.selectedDateMillis) {
-        Log.d("Outitestailee", datePickerState.selectedDateMillis.toString())
-        onSetSelectedDay(datePickerState.selectedDateMillis)
+        if(datePickerState.selectedDateMillis != null) {
+            onSetSelectedDay(datePickerState.selectedDateMillis)
+        }
     }
 
     DatePicker(state = datePickerState, showModeToggle = false)

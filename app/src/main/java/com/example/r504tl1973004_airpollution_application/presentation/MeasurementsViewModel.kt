@@ -50,6 +50,7 @@ class MeasurementsViewModel(
 
     fun setDatePickerDate(newDate: Long?) {
         _state.update { currentState -> currentState.copy(datePickerDate = newDate) }
+        toggleDatePicker()
 
     }
 
