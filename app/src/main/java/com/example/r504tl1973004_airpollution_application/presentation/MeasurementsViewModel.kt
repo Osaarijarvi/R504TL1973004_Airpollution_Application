@@ -32,7 +32,7 @@ class MeasurementsViewModel(
         }
     }
 
-    val locationId = savedStateHandle.getStateFlow("locationId", "")
+    val sensorId = savedStateHandle.getStateFlow("sensorId", "")
 
     private val _state = MutableStateFlow(MeasurementsState())
     val state = _state.asStateFlow()
@@ -76,7 +76,7 @@ class MeasurementsViewModel(
                 _state.update { currentState -> currentState.copy(loading = true, err = null) }
                 delay(1500)
 
-                val dataPoints = api.getMeasurements(locationId.value.toInt())
+                val dataPoints = api.getMeasurements(sensorId.value.toInt())
                 _state.update { currentState -> currentState.copy(dataPoints = dataPoints) }
 
                 updateChart(dataPoints)

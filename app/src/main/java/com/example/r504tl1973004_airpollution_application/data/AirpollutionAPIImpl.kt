@@ -3,14 +3,21 @@ package com.example.r504tl1973004_airpollution_application.data
 import com.example.r504tl1973004_airpollution_application.domain.AirpollutionAPI
 import com.example.r504tl1973004_airpollution_application.domain.Location
 import com.example.r504tl1973004_airpollution_application.domain.MeasurementDataPoint
+import com.example.r504tl1973004_airpollution_application.domain.Sensor
 
 
 class AirpollutionAPIImpl : AirpollutionAPI {
     override suspend fun getLocations(): List<Location> {
-        return listOf(Location(4593, "Kallio 2-4593", "Sijainti"))
+        return listOf(
+            Location(4593, "Kallio 2-4593", "Sijainti"))
     }
 
-    override suspend fun getMeasurements(locationId: Int): List<MeasurementDataPoint> {
+    override suspend fun getSensors(locationId: Int): List<Sensor> {
+        return listOf(
+            Sensor(26979, "o3", "sensor"))
+    }
+
+    override suspend fun getMeasurements(sensorId: Int): List<MeasurementDataPoint> {
         return listOf(
             MeasurementDataPoint(
                 dt = "2026-01-01",

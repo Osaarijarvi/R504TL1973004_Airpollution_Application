@@ -9,3 +9,17 @@ class AirpollutionApp: Application() {
         AirpollutionAPIImpl()
     }
 }
+
+/*
+class AirpollutionApp: Application() {
+
+    val api: AirpollutionAPI by lazy {
+
+        val retro = Retrofit.Builder().baseUrl("http://10.0.2.2:5000/api/v1/").addConverterFactory(
+            GsonConverterFactory.create()
+        ).build()
+
+        retro.create<AirpollutionAPI>()
+    }
+}
+ */
