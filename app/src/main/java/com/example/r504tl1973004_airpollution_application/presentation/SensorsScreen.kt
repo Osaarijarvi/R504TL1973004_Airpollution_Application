@@ -15,6 +15,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Air
+import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Card
@@ -130,7 +132,7 @@ fun SensorsListItem(
                 modifier = Modifier.size(40.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.LocationOn,
+                    imageVector = Icons.Default.Cloud,
                     contentDescription = null,
                     modifier = Modifier.padding(8.dp),
                     tint = MaterialTheme.colorScheme.onPrimaryContainer
@@ -154,3 +156,5 @@ fun SensorsListItem(
         }
     }
 }
+
+
