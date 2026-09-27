@@ -12,7 +12,7 @@ class AirpollutionAPIImpl : AirpollutionAPI {
             Location(4593, "Kallio 2-4593", "Sijainti"))
     }
 
-    override suspend fun getSensors(locationId: Int): List<Sensor> {
+    override suspend fun getSensors(): List<Sensor> {
         return listOf(
             Sensor(26979, "o3", "sensor"))
     }

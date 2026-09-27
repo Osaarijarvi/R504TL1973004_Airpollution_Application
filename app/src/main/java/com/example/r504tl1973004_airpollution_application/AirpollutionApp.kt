@@ -1,16 +1,12 @@
 package com.example.r504tl1973004_airpollution_application
 
 import android.app.Application
-import com.example.r504tl1973004_airpollution_application.data.AirpollutionAPIImpl
 import com.example.r504tl1973004_airpollution_application.domain.AirpollutionAPI
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.create
 
-class AirpollutionApp: Application() {
-    val api: AirpollutionAPI by lazy {
-        AirpollutionAPIImpl()
-    }
-}
 
-/*
 class AirpollutionApp: Application() {
 
     val api: AirpollutionAPI by lazy {
@@ -22,4 +18,3 @@ class AirpollutionApp: Application() {
         retro.create<AirpollutionAPI>()
     }
 }
- */
