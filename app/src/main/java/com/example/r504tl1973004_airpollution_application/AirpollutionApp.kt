@@ -11,7 +11,7 @@ class AirpollutionApp: Application() {
 
     val api: AirpollutionAPI by lazy {
 
-        val retro = Retrofit.Builder().baseUrl("http://10.0.2.2:5000/api/v1/").addConverterFactory(
+        val retro = Retrofit.Builder().baseUrl("http://10.0.2.2:5000/api/").addConverterFactory(
             GsonConverterFactory.create()
         ).build()
 

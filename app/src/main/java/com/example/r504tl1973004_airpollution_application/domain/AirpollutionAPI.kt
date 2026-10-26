@@ -13,10 +13,11 @@ interface AirpollutionAPI {
     suspend fun getSensors() : List<Sensor>
 
     // Step? Long?
-    @GET("readings/{dt}/sensor/{sensorId}/{step}")
+    // api/readings/<date_day>/sensor/<sensors_id>/
+    @GET("readings/{dt}/sensor/{sensorId}")
     suspend fun getMeasurements(
         @Path("sensorId") sensorId: Int,
-        @Path("dt") dt: Long,
-        @Path("step") step: String
+        @Path("dt") dt: Long?
+        //@Path("step") step: String
         ): List<MeasurementDataPoint>
 }

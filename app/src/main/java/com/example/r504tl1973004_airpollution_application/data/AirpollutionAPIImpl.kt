@@ -9,15 +9,23 @@ import com.example.r504tl1973004_airpollution_application.domain.Sensor
 class AirpollutionAPIImpl : AirpollutionAPI {
     override suspend fun getLocations(): List<Location> {
         return listOf(
-            Location(4593, "Kallio 2-4593", "Sijainti"))
+            Location(4593, "Kallio 2-4593"))
     }
 
     override suspend fun getSensors(): List<Sensor> {
         return listOf(
-            Sensor(26979, "o3", "sensor"))
+            Sensor(26979, "o3"))
     }
 
-    override suspend fun getMeasurements(sensorId: Int): List<MeasurementDataPoint> {
+    override suspend fun getMeasurements(
+        sensorId: Int,
+        dt: Long?
+        //step: String
+    ): List<MeasurementDataPoint> {
+        TODO("Not yet implemented")
+    }
+
+    suspend fun getMeasurements(sensorId: Int): List<MeasurementDataPoint> {
         return listOf(
             MeasurementDataPoint(
                 dt = "2026-01-01",

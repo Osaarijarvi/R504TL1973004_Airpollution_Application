@@ -128,7 +128,7 @@ fun MeasurementsGraph(modifier: Modifier = Modifier,
 @Composable
 fun CalendarView(initialDate: Long?, onSetSelectedDay: (Long?) -> Unit) {
     val datePickerState = rememberDatePickerState(
-        initialDisplayedMonthMillis = initialDate
+        initialSelectedDateMillis = initialDate
     )
     LaunchedEffect(datePickerState.selectedDateMillis) {
         if(datePickerState.selectedDateMillis != null) {

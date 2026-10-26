@@ -30,10 +30,10 @@ class MainActivity : ComponentActivity() {
                     composable(route="locationsScreen") {
                         LocationsScreenRoot(onNavigate =
                             {locationId ->
-                                navController.navigate("sensorsScreen/${locationId}")
+                                navController.navigate("sensorsScreen")
                             })
                     }
-                    composable(route= "sensorsScreen/{locationId}") {
+                    composable(route= "sensorsScreen") {
                         SensorsScreenRoot(onNavigate =
                             {sensorId ->
                                 navController.navigate("measurementsScreen/${sensorId}")

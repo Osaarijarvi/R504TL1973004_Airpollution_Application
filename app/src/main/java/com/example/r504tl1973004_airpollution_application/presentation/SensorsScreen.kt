@@ -80,7 +80,6 @@ fun SensorsScreen(
                 state.err != null -> Text(state.err)
 
                 else -> SensorsList(sensors = state.items, onNavigate = onNavigate)
-
             }
 
         }
@@ -115,7 +114,7 @@ fun SensorsListItem(
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .clickable {
-                onNavigate(sensor.id)
+                onNavigate(sensor.sensors_id)
             },
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
@@ -148,7 +147,7 @@ fun SensorsListItem(
                     color = MaterialTheme.colorScheme.secondary
                 )
                 Text(
-                    text = sensor.sensorName,
+                    text = "${sensor.name}",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )

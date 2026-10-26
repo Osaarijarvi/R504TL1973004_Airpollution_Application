@@ -50,7 +50,7 @@ class MeasurementsViewModel(
 
     fun setDatePickerDate(newDate: Long?) {
         _state.update { currentState -> currentState.copy(datePickerDate = newDate) }
-        toggleDatePicker()
+        //toggleDatePicker()
 
     }
 
@@ -58,12 +58,12 @@ class MeasurementsViewModel(
         viewModelScope.launch {
             modelProducer.runTransaction {
                 columnSeries {
-                    val months = FloatArray(12)
+                    val hours = FloatArray(24)
                     dataPoints.forEachIndexed { index, dp ->
-                        months[index] = dp.value
+                        hours[index] = dp.value
                     }
 
-                    series(months.toList())
+                    series(hours.toList())
                 }
             }
         }
@@ -76,7 +76,14 @@ class MeasurementsViewModel(
                 _state.update { currentState -> currentState.copy(loading = true, err = null) }
                 delay(1500)
 
-                val dataPoints = api.getMeasurements(sensorId.value.toInt())
+                val selectedDay =
+                    java.time.Instant.ofEpochMilli(state.value.datePickerDate!!)
+                        .atZone(java.time.ZoneOffset.UTC)
+                        .toLocalDate()
+                        .dayOfMonth
+
+                val dataPoints = api.getMeasurements(sensorId.value.toInt(),
+                    selectedDay.toLong())
                 _state.update { currentState -> currentState.copy(dataPoints = dataPoints) }
 
                 updateChart(dataPoints)
