@@ -19,8 +19,7 @@ class AirpollutionAPIImpl : AirpollutionAPI {
 
     override suspend fun getMeasurements(
         sensorId: Int,
-        dt: Long?
-        //step: String
+        date: String
     ): List<MeasurementDataPoint> {
         TODO("Not yet implemented")
     }

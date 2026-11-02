@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.ZoneOffset
 
 class MeasurementsViewModel(
     private val api: AirpollutionAPI,
@@ -51,6 +53,7 @@ class MeasurementsViewModel(
     fun setDatePickerDate(newDate: Long?) {
         _state.update { currentState -> currentState.copy(datePickerDate = newDate) }
         //toggleDatePicker()
+        getPollutionMeasurements()
 
     }
 
@@ -76,14 +79,17 @@ class MeasurementsViewModel(
                 _state.update { currentState -> currentState.copy(loading = true, err = null) }
                 delay(1500)
 
-                val selectedDay =
-                    java.time.Instant.ofEpochMilli(state.value.datePickerDate!!)
-                        .atZone(java.time.ZoneOffset.UTC)
+                val selectedDate =
+                    Instant.ofEpochMilli(state.value.datePickerDate!!)
+                        .atZone(ZoneOffset.UTC)
                         .toLocalDate()
-                        .dayOfMonth
 
-                val dataPoints = api.getMeasurements(sensorId.value.toInt(),
-                    selectedDay.toLong())
+                val dateString = selectedDate.toString()
+
+                val dataPoints = api.getMeasurements(
+                    sensorId = sensorId.value.toInt(),
+                    date = dateString
+                )
                 _state.update { currentState -> currentState.copy(dataPoints = dataPoints) }
 
                 updateChart(dataPoints)
