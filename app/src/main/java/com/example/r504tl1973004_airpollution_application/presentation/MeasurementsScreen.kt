@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.CircularProgressIndicator
@@ -35,15 +37,16 @@ import com.patrykandpatrick.vico.compose.cartesian.layer.rememberColumnCartesian
 import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
 
 @Composable
-fun MeasurementsScreenRoot(modifier: Modifier = Modifier) {
+fun MeasurementsScreenRoot(modifier: Modifier = Modifier, onNavigateBack: () -> Unit) {
     val vm = viewModel<MeasurementsViewModel>(factory = MeasurementsViewModel.createFactory())
     val modelProducer = vm.modelProducer
 
     val state by vm.state.collectAsStateWithLifecycle()
     //val locationId by vm.locationId.collectAsStateWithLifecycle()
 
-   MeasurementsScreen(state = state, modelProducer = modelProducer, onToggleDatePicker = {
-       vm.toggleDatePicker()
+   MeasurementsScreen(state = state, modelProducer = modelProducer, onNavigateBack = onNavigateBack,
+       onToggleDatePicker = {
+           vm.toggleDatePicker()
    }, onSelectedDay = {
        vm.setDatePickerDate(it)
    }, onGetPollutionMeasurements = {
@@ -55,6 +58,7 @@ fun MeasurementsScreenRoot(modifier: Modifier = Modifier) {
 @Composable
 fun MeasurementsScreen(modifier: Modifier = Modifier,
                        state: MeasurementsState,
+                       onNavigateBack: () -> Unit,
                        modelProducer: CartesianChartModelProducer,
                        onToggleDatePicker: () -> Unit,
                        onSelectedDay: (Long?) -> Unit,
@@ -71,17 +75,24 @@ fun MeasurementsScreen(modifier: Modifier = Modifier,
         "${date.dayOfMonth} $monthName ${date.year}"
         }
 
-// TODO Content description.
     Scaffold(bottomBar = {
         BottomAppBar() {
             TextButton(onClick = {
                 onToggleDatePicker()
             }) {
-                Icon(Icons.Default.DateRange, contentDescription = "")
+                Icon(Icons.Default.DateRange, contentDescription = "datelabel")
                 Spacer(Modifier.width(8.dp))
                 Text(text = dateLabel)
             }
+
+            TextButton(onClick = {
+                onNavigateBack()
+            }) {
+                Icon(Icons.Default.ArrowBackIosNew, contentDescription = "Back")
+                Spacer(Modifier.width(8.dp))
+            }
         }
+
     }) {paddingValues ->
         Box(
             modifier = Modifier

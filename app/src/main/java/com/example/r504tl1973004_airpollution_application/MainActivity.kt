@@ -23,44 +23,51 @@ class MainActivity : ComponentActivity() {
         setContent {
             R504TL1973004_Airpollution_ApplicationTheme {
                 val navController = rememberNavController()
-                NavHost(navController = navController,
+                NavHost(
+                    navController = navController,
+                    startDestination = "locationsScreen"
+                ) {
 
-                    startDestination = "locationsScreen") {
-
-                    composable(route="locationsScreen") {
-                        LocationsScreenRoot(onNavigate =
-                            {locationId ->
-                                navController.navigate("sensorsScreen")
-                            })
+                    composable(route = "locationsScreen") {
+                        LocationsScreenRoot(
+                            onNavigate =
+                                { locationId ->
+                                    navController.navigate("sensorsScreen")
+                                })
                     }
-                    composable(route= "sensorsScreen") {
-                        SensorsScreenRoot(onNavigate =
-                            {sensorId ->
+                    composable(route = "sensorsScreen") {
+                        SensorsScreenRoot(
+                            onNavigate = { sensorId ->
                                 navController.navigate("measurementsScreen/${sensorId}")
-                            })
+                            }
+                        )
                     }
-                    composable(route= "measurementsScreen/{sensorId}") {
-                        MeasurementsScreenRoot( )
-                        }
+                    composable(route = "measurementsScreen/{sensorId}") {
+                        MeasurementsScreenRoot(
+                            onNavigateBack = {
+                                navController.popBackStack()
+                            }
+                        )
+                    }
                 }
             }
         }
     }
-}
 
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+    @Composable
+    fun Greeting(name: String, modifier: Modifier = Modifier) {
+        Text(
+            text = "Hello $name!",
+            modifier = modifier
+        )
+    }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    R504TL1973004_Airpollution_ApplicationTheme {
-        Greeting("Android")
+    @Preview(showBackground = true)
+    @Composable
+    fun GreetingPreview() {
+        R504TL1973004_Airpollution_ApplicationTheme {
+            Greeting("Android")
+        }
     }
 }
