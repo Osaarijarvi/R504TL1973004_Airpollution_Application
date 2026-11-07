@@ -42,10 +42,13 @@ fun MeasurementsScreenRoot(modifier: Modifier = Modifier) {
     val state by vm.state.collectAsStateWithLifecycle()
     //val locationId by vm.locationId.collectAsStateWithLifecycle()
 
-   MeasurementsScreen(state = state, modelProducer = modelProducer, toggleDatePicker = {
+   MeasurementsScreen(state = state, modelProducer = modelProducer, onToggleDatePicker = {
        vm.toggleDatePicker()
    }, onSelectedDay = {
        vm.setDatePickerDate(it)
+   }, onGetPollutionMeasurements = {
+       vm.getPollutionMeasurements()
+       vm.toggleDatePicker()
    })
 }
 
@@ -53,8 +56,9 @@ fun MeasurementsScreenRoot(modifier: Modifier = Modifier) {
 fun MeasurementsScreen(modifier: Modifier = Modifier,
                        state: MeasurementsState,
                        modelProducer: CartesianChartModelProducer,
-                       toggleDatePicker: () -> Unit,
-                       onSelectedDay: (Long?) -> Unit
+                       onToggleDatePicker: () -> Unit,
+                       onSelectedDay: (Long?) -> Unit,
+                       onGetPollutionMeasurements: () -> Unit
 ) {
     val dateLabel = remember(state.datePickerDate) {
         val date = java.time.Instant.ofEpochMilli(state.datePickerDate ?: System.currentTimeMillis())
@@ -71,7 +75,7 @@ fun MeasurementsScreen(modifier: Modifier = Modifier,
     Scaffold(bottomBar = {
         BottomAppBar() {
             TextButton(onClick = {
-                toggleDatePicker()
+                onToggleDatePicker()
             }) {
                 Icon(Icons.Default.DateRange, contentDescription = "")
                 Spacer(Modifier.width(8.dp))
@@ -95,15 +99,19 @@ fun MeasurementsScreen(modifier: Modifier = Modifier,
         if(state.showDatePicker) {
             CalendarView(initialDate = state.datePickerDate,
                 onSetSelectedDay = onSelectedDay,
-                toggleDatePicker= toggleDatePicker)
+                onToggleDatePicker= onToggleDatePicker,
+                onGetPollutionMeasurements = onGetPollutionMeasurements)
         }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CalendarView(initialDate: Long?, onSetSelectedDay: (Long?) -> Unit,
-                 toggleDatePicker: () -> Unit) {
+fun CalendarView(initialDate: Long?,
+                 onSetSelectedDay: (Long?) -> Unit,
+                 onToggleDatePicker: () -> Unit,
+                 onGetPollutionMeasurements : () -> Unit
+) {
     val datePickerState = rememberDatePickerState(
         initialSelectedDateMillis = initialDate
     )
@@ -114,9 +122,11 @@ fun CalendarView(initialDate: Long?, onSetSelectedDay: (Long?) -> Unit,
     }
 
     DatePickerDialog(onDismissRequest = {
-        toggleDatePicker()
+        onToggleDatePicker()
     }, confirmButton = {
-        TextButton(onClick = {}) {
+        TextButton(onClick = {
+            onGetPollutionMeasurements()
+        }) {
             Text("OK")
         }
     }) {
