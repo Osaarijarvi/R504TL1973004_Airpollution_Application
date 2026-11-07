@@ -16,8 +16,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Air
+import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -27,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -43,11 +47,13 @@ import kotlin.Unit
 
 
 @Composable
-fun SensorsScreenRoot(modifier: Modifier = Modifier, onNavigate: (Int) -> Unit) {
+fun SensorsScreenRoot(modifier: Modifier = Modifier,
+                      onNavigate: (Int) -> Unit,
+                      onNavigateBack: () -> Unit) {
     val vm: SensorsViewModel = viewModel<SensorsViewModel>(factory = SensorsViewModel.createFactory())
     val sensorsState by vm.sensorsState.collectAsStateWithLifecycle()
 
-    SensorsScreen(state = sensorsState, onNavigate = onNavigate )
+    SensorsScreen(state = sensorsState, onNavigate = onNavigate, onNavigateBack = onNavigateBack )
 }
 
 
@@ -56,14 +62,23 @@ fun SensorsScreenRoot(modifier: Modifier = Modifier, onNavigate: (Int) -> Unit) 
 fun SensorsScreen(
     modifier: Modifier = Modifier,
     state: SensorsState,
-    onNavigate: (Int) -> Unit
+    onNavigate: (Int) -> Unit,
+    onNavigateBack: () -> Unit
 ) {
 
     Scaffold(topBar = {
         TopAppBar(title = {
             Text(stringResource(com.example.r504tl1973004_airpollution_application.R.string.sensor))
         })
-
+    }, bottomBar = {
+        BottomAppBar() {
+            TextButton(onClick = {
+                onNavigateBack()
+            }) {
+                Icon(Icons.Default.ArrowBackIosNew, contentDescription = "Back")
+                Spacer(Modifier.width(8.dp))
+            }
+        }
     }) { innerPadding ->
 
         Box(
@@ -85,6 +100,7 @@ fun SensorsScreen(
         }
     }
 }
+
 
 
 @Composable

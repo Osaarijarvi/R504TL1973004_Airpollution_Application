@@ -39,6 +39,9 @@ class MainActivity : ComponentActivity() {
                         SensorsScreenRoot(
                             onNavigate = { sensorId ->
                                 navController.navigate("measurementsScreen/${sensorId}")
+                            },
+                            onNavigateBack = {
+                                navController.popBackStack()
                             }
                         )
                     }
