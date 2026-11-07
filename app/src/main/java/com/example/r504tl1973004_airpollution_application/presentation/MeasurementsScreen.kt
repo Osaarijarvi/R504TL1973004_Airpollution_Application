@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -91,13 +92,39 @@ fun MeasurementsScreen(modifier: Modifier = Modifier,
 
             }
         }
-
         if(state.showDatePicker) {
-            CalendarView(initialDate = state.datePickerDate, onSetSelectedDay = onSelectedDay)
+            CalendarView(initialDate = state.datePickerDate,
+                onSetSelectedDay = onSelectedDay,
+                toggleDatePicker= toggleDatePicker)
         }
-
     }
 }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CalendarView(initialDate: Long?, onSetSelectedDay: (Long?) -> Unit,
+                 toggleDatePicker: () -> Unit) {
+    val datePickerState = rememberDatePickerState(
+        initialSelectedDateMillis = initialDate
+    )
+    LaunchedEffect(datePickerState.selectedDateMillis) {
+        if(datePickerState.selectedDateMillis != null) {
+            onSetSelectedDay(datePickerState.selectedDateMillis)
+        }
+    }
+
+    DatePickerDialog(onDismissRequest = {
+        toggleDatePicker()
+    }, confirmButton = {
+        TextButton(onClick = {}) {
+            Text("OK")
+        }
+    }) {
+        DatePicker(state = datePickerState, showModeToggle = false)
+    }
+}
+
+
 
 @Composable
 fun MeasurementsGraph(modifier: Modifier = Modifier,
@@ -121,20 +148,4 @@ fun MeasurementsGraph(modifier: Modifier = Modifier,
             .fillMaxSize()
             .padding(16.dp)
     )
-}
-
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun CalendarView(initialDate: Long?, onSetSelectedDay: (Long?) -> Unit) {
-    val datePickerState = rememberDatePickerState(
-        initialSelectedDateMillis = initialDate
-    )
-    LaunchedEffect(datePickerState.selectedDateMillis) {
-        if(datePickerState.selectedDateMillis != null) {
-            onSetSelectedDay(datePickerState.selectedDateMillis)
-        }
-    }
-
-    DatePicker(state = datePickerState, showModeToggle = false)
 }
