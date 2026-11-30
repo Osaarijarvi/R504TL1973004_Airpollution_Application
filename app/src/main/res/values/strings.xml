@@ -2,4 +2,5 @@
     <string name="app_name">R504TL1973004_Airpollution_Application</string>
     <string name="measurement_locations">Measurement locations</string>
     <string name="location">Location</string>
+    <string name="sensor">sensors</string>
 </resources>

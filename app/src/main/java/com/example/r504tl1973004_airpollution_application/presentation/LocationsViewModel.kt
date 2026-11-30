@@ -1,6 +1,5 @@
 package com.example.r504tl1973004_airpollution_application.presentation
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -8,7 +7,6 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.r504tl1973004_airpollution_application.AirpollutionApp
 import com.example.r504tl1973004_airpollution_application.domain.AirpollutionAPI
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -43,8 +41,8 @@ class LocationsViewModel(private val api: AirpollutionAPI) : ViewModel() {
                 _locationsState.update { currentState ->
                     currentState.copy(loading = true, err = null)
                 }
-                val accounts = api.getLocations()
-                _locationsState.update { currentState -> currentState.copy(items = accounts) }
+                val locations = api.getLocations()
+                _locationsState.update { currentState -> currentState.copy(items = locations) }
             } catch (e: Exception) {
                 _locationsState.update { currentState -> currentState.copy(err = e.message) }
             } finally {

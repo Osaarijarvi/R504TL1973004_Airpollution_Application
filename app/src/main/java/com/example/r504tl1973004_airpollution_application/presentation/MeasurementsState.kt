@@ -5,5 +5,7 @@ import com.example.r504tl1973004_airpollution_application.domain.MeasurementData
 data class MeasurementsState(
     val loading: Boolean = false,
     val err: String? = null,
-    val dataPoints: List<MeasurementDataPoint> = emptyList()
+    val dataPoints: List<MeasurementDataPoint> = emptyList(),
+    val datePickerDate: Long? = System.currentTimeMillis(),
+    val showDatePicker: Boolean = false
 )

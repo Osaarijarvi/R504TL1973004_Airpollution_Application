@@ -37,10 +37,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.r504tl1973004_airpollution_application.R
 import com.example.r504tl1973004_airpollution_application.domain.Location
 import kotlin.Int
 import kotlin.Unit
-
 
 @Composable
 fun LocationsScreenRoot(modifier: Modifier = Modifier, onNavigate: (Int) -> Unit) {
@@ -49,7 +49,6 @@ fun LocationsScreenRoot(modifier: Modifier = Modifier, onNavigate: (Int) -> Unit
 
     LocationsScreen(state = locationsState, onNavigate = onNavigate )
 }
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,7 +86,6 @@ fun LocationsScreen(
     }
 }
 
-
 @Composable
 fun LocationsList(
     modifier: Modifier = Modifier,
@@ -102,7 +100,6 @@ fun LocationsList(
         }
     }
 }
-
 
 @Composable
 fun LocationsListItem(
@@ -156,3 +153,4 @@ fun LocationsListItem(
         }
     }
 }
+
